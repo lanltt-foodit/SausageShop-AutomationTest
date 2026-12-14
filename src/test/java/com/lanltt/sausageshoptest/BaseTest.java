@@ -112,6 +112,27 @@ public abstract class BaseTest {
                 || src.contains("An error occurred") || src.contains("HTTP ERROR 500");
     }
 
+    // Doi chuoi tien "70,000đ" / "70.000đ" thanh so 70000
+    protected long soTien(String s) {
+        String chuSo = s.replaceAll("[^0-9-]", "");
+        return chuSo.isEmpty() ? 0 : Long.parseLong(chuSo);
+    }
+
+    // Dang nhap bang tai khoan khach hang 1
+    protected void dangNhapKhachHang() {
+        dangNhap(KH_EMAIL, MAT_KHAU);
+    }
+
+    // Kiem tra co hop thoai alert cua JavaScript dang mo khong
+    protected boolean coHopThoaiAlert() {
+        try {
+            driver.switchTo().alert();
+            return true;
+        } catch (org.openqa.selenium.NoAlertPresentException e) {
+            return false;
+        }
+    }
+
     // Chuoi lap lai n lan, dung cho kiem tra bien do dai
     protected String chuoi(char c, int n) {
         return String.valueOf(c).repeat(n);
